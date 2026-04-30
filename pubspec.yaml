@@ -1,0 +1,42 @@
+name: vtx_new
+description: "A new Flutter project."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.9.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+  get: ^4.7.3
+  lottie: ^3.1.0
+  http: ^1.2.1
+  shared_preferences: ^2.2.3
+  google_fonts: ^8.0.2
+  permission_handler: ^11.3.1
+  firebase_messaging: ^15.1.3
+  firebase_core: ^3.4.1
+  url_launcher: ^6.3.0
+  image_picker: ^1.2.1
+  signature: ^6.3.0
+  path_provider: ^2.1.2
+  flutter_staggered_animations: ^1.1.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^5.0.0
+
+flutter:
+
+  uses-material-design: true
+
+  # To add assets to your application, add an assets section, like this:
+  assets:
+    - assets/images/
+
+

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:vtx_new/ApiServices/SapService.dart';
 import 'package:vtx_new/AppData/AppThemes.dart';
@@ -6,9 +7,8 @@ import 'package:vtx_new/AppData/Routes.dart';
 import 'package:vtx_new/AppData/SessionManager.dart';
 
 void main() async {
-  WidgetsFlutterBinding.ensureInitialized(); // ✅ MUST be first
+  WidgetsFlutterBinding.ensureInitialized();
 
-  // ✅ Initialize Session Manager safely
   try {
     await SessionManager.instance.init().timeout(
       const Duration(seconds: 7),
@@ -33,19 +33,14 @@ class MyApp extends StatelessWidget {
     return GetMaterialApp(
       title: 'VTX',
       debugShowCheckedModeBanner: false,
-
-      // Themes
       theme: AppThemes.light,
       darkTheme: AppThemes.dark,
       themeMode: ThemeMode.system,
-
-      // Routing
       initialRoute: AppRoutes.splash,
       getPages: AppPages.routes,
-
-      // Smooth transition
       defaultTransition: Transition.fade,
       transitionDuration: const Duration(milliseconds: 400),
     );
   }
 }
+

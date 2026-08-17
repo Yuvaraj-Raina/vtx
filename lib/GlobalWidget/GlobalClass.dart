@@ -3,6 +3,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:intl/intl.dart';
 
 class CircularProgressWithText extends StatelessWidget {
   final double progress; // 0 to 100
@@ -61,5 +62,30 @@ class CircularProgressWithText extends StatelessWidget {
         ),
       ],
     );
+  }
+}
+
+
+String formatForSapB1(String dateStr) {
+  if (dateStr.isEmpty || dateStr == "Select Date") return "";
+
+  try {
+    // If the input is already in 'yyyy-MM-dd', return it directly
+    if (RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(dateStr)) {
+      return dateStr;
+    }
+
+    // Try parsing common display formats (e.g., "10 Aug 2026")
+    DateTime parsedDate = DateFormat('d MMM yyyy').parse(dateStr);
+    return DateFormat('yyyy-MM-dd').format(parsedDate);
+  } catch (e) {
+    try {
+      // Fallback: Try general DateTime parse if it's an ISO string or standard format
+      DateTime parsedDate = DateTime.parse(dateStr);
+      return DateFormat('yyyy-MM-dd').format(parsedDate);
+    } catch (_) {
+      // Return empty or original string if parsing completely fails
+      return "";
+    }
   }
 }

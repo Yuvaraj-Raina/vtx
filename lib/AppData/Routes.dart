@@ -1,32 +1,41 @@
 import 'package:get/get_navigation/src/routes/get_route.dart';
-import 'package:vtx_new/Screen/DashBoard/AdminDashBoard/AdminDashBoardDesing.dart';
-import 'package:vtx_new/Screen/DashBoard/SupervisorDashBoardDesing/SupervisorDashBoardDesing.dart';
- import 'package:vtx_new/Screen/Login/LoginDesign.dart';
-import 'package:vtx_new/Screen/Modules/CommonScreen/JobDetails/JobDetailsDesign.dart';
-import 'package:vtx_new/Screen/Modules/CommonScreen/Performance/PerformanceDesign.dart';
-import 'package:vtx_new/Screen/Modules/CommonScreen/Reports/ReportDesign.dart';
-import 'package:vtx_new/Screen/Modules/Delivery/DeliveryDetail/DeliveryDetailDesing.dart';
-import 'package:vtx_new/Screen/Modules/Delivery/DeliveryJobs/DeliveryJobDesign.dart';
-import 'package:vtx_new/Screen/Modules/Dismantling/DismantlingDetail/DismantlingDetailDesing.dart';
-import 'package:vtx_new/Screen/Modules/Dismantling/DismantlingJobs/DismantligJobDesign.dart';
-import 'package:vtx_new/Screen/Modules/HydroDipping/HydroDippingDetail/HydroDippingDetailDesing.dart';
-import 'package:vtx_new/Screen/Modules/HydroDipping/HydroDippingJobs/HydroDippingJobDesign.dart';
-import 'package:vtx_new/Screen/Modules/Leather/LeatherDetail/LeatherDetailDesing.dart';
-import 'package:vtx_new/Screen/Modules/Leather/LeatherJobs/LeatherJobDesign.dart';
-import 'package:vtx_new/Screen/Modules/Painting/PaintingDetail/PaintingDetailDesing.dart';
-import 'package:vtx_new/Screen/Modules/Painting/PaintingJobs/PaintingJobDesign.dart';
-import 'package:vtx_new/Screen/Modules/Quality/QualityDetail/QualityDetailDesing.dart';
-import 'package:vtx_new/Screen/Modules/Quality/QualityJobs/QualityJobDesign.dart';
-import 'package:vtx_new/Screen/Modules/Refitting/RefittingDetail/RefittingDetailDesing.dart';
-import 'package:vtx_new/Screen/Modules/Refitting/RefittingJobs/RefittingJobDesign.dart';
+import 'package:vtx_new/Screen/AdminModule/AdminDashBoard/AdminDashBoardDesign.dart';
+import 'package:vtx_new/Screen/AdminModule/AlterJob/AlterJobDesign.dart';
+import 'package:vtx_new/Screen/AdminModule/CreateJob/CreateJobDesign.dart';
+import 'package:vtx_new/Screen/Login/LoginDesign.dart';
 import 'package:vtx_new/Screen/Splash/SplashDesign.dart';
+
+import '../Screen/ExecutorDashBoard/Modules/CommonScreen/JobDetails/JobDetailsDesign.dart';
+import '../Screen/ExecutorDashBoard/Modules/Delivery/DeliveryDetail/DeliveryDetailDesing.dart';
+import '../Screen/ExecutorDashBoard/Modules/Delivery/DeliveryJobs/DeliveryJobDesign.dart';
+import '../Screen/ExecutorDashBoard/Modules/Dismantling/DismantlingDetail/DismantlingDetailDesing.dart';
+import '../Screen/ExecutorDashBoard/Modules/Dismantling/DismantlingJobs/DismantligJobDesign.dart';
+import '../Screen/ExecutorDashBoard/Modules/HydroDipping/HydroDippingDetail/HydroDippingDetailDesing.dart';
+import '../Screen/ExecutorDashBoard/Modules/HydroDipping/HydroDippingJobs/HydroDippingJobDesign.dart';
+import '../Screen/ExecutorDashBoard/Modules/Leather/LeatherDetail/LeatherDetailDesing.dart';
+import '../Screen/ExecutorDashBoard/Modules/Leather/LeatherJobs/LeatherJobDesign.dart';
+import '../Screen/ExecutorDashBoard/Modules/Painting/PaintingDetail/PaintingDetailDesing.dart';
+import '../Screen/ExecutorDashBoard/Modules/Painting/PaintingJobs/PaintingJobDesign.dart';
+import '../Screen/ExecutorDashBoard/Modules/Quality/QualityDetail/QualityDetailDesing.dart';
+import '../Screen/ExecutorDashBoard/Modules/Quality/QualityJobs/QualityJobDesign.dart';
+import '../Screen/ExecutorDashBoard/Modules/Refitting/RefittingDetail/RefittingDetailDesing.dart';
+import '../Screen/ExecutorDashBoard/Modules/Refitting/RefittingJobs/RefittingJobDesign.dart';
+import '../Screen/ExecutorDashBoard/SupervisorDashBoard/SupervisorDashBoardDesing.dart';
+import '../Screen/FactoryModule/FactoryDashBoard/FactoryDashBoardDesing.dart';
+import '../Screen/FactoryModule/ToBeAssignedDetail/ToBeAssignedDetailDesign.dart';
+import '../Screen/FactoryModule/ToBeAssignedJobs/ToBeAssignedJobDesing.dart';
+import '../Screen/FactoryModule/TotalAssignesJobs/TotalAssignedJobDesign.dart';
+import '../Screen/Reports/Performance/PerformanceDesign.dart';
+import '../Screen/Reports/Reports/ChassisReport/ChassisReportDesign.dart';
+import '../Screen/Reports/Reports/JobCardReport/ReportDesign.dart';
 
 class AppRoutes {
   static const String splash = '/';
   static const String login = '/login';
   static const String forgotPassword = '/forgot-password';
-  static const String dashboardAdmin = '/dashboardAdmin';
+  static const String dashboardFactory = '/dashboardFactory';
   static const String dashboardSupervisor = '/dashboardSupervisor';
+  static const String dashboardAdmin = '/dashboardAdmin';
 
   static const String viewjob = '/viewjob';
 
@@ -60,9 +69,20 @@ class AppRoutes {
 
   // REPORTS
 
-  static const String reports = '/reports';
+  static const String jobreports = '/jobreports';
   static const String performance = '/performance';
+  static const String chassisreports = '/chassisreports';
 
+  // FACTORY MODULES
+
+  static const String tobeassigned = '/tobeassigned';
+  static const String factoryassign = '/factoryassign';
+  static const String factorytotaljob = '/factorytotaljob';
+
+  // ADMIN MODULES
+
+  static const String createjob = '/createjob';
+  static const String alterjob = '/alterjob';
 }
 
 class AppPages {
@@ -71,54 +91,80 @@ class AppPages {
     GetPage(name: AppRoutes.login, page: () => LoginDesign()),
 
     // Add dashboard pages here:
-    GetPage(name: AppRoutes.dashboardAdmin, page: () => AdminDashBoardDesing()),
+    GetPage(
+      name: AppRoutes.dashboardFactory,
+      page: () => FactoryDashBoardDesing(),
+    ),
     GetPage(
       name: AppRoutes.dashboardSupervisor,
       page: () => SupervisorDashBoardDesing(),
     ),
+    GetPage(name: AppRoutes.dashboardAdmin, page: () => AdminDashBoardDesign()),
 
     GetPage(name: AppRoutes.viewjob, page: () => JobDetailsDesign()),
 
     // DISMANTLING
     GetPage(name: AppRoutes.dismantlingjob, page: () => DismantlingJobDesign()),
-    GetPage(name: AppRoutes.dismantlingdetails, page: () => DismantlingDetailDesing()),
+    GetPage(
+      name: AppRoutes.dismantlingdetails,
+      page: () => DismantlingDetailDesing(),
+    ),
 
     // PAINTING
-
     GetPage(name: AppRoutes.paintingjob, page: () => PaintingJobDesign()),
-    GetPage(name: AppRoutes.paintingdetails, page: () => PaintingDetailDesing()),
+    GetPage(
+      name: AppRoutes.paintingdetails,
+      page: () => PaintingDetailDesing(),
+    ),
 
     // LEATHER
-
     GetPage(name: AppRoutes.leatherjob, page: () => LeatherJobDesign()),
     GetPage(name: AppRoutes.leatherdetails, page: () => LeatherDetailDesing()),
 
     // HYDRO DIPPING
-
-    GetPage(name: AppRoutes.hydrodippingjob, page: () => HydroDippingJobDesign()),
-    GetPage(name: AppRoutes.hydrodippingdetails, page: () => HydroDippingDetailDesing()),
+    GetPage(
+      name: AppRoutes.hydrodippingjob,
+      page: () => HydroDippingJobDesign(),
+    ),
+    GetPage(
+      name: AppRoutes.hydrodippingdetails,
+      page: () => HydroDippingDetailDesing(),
+    ),
 
     // REFITTING
-
     GetPage(name: AppRoutes.refittingjob, page: () => RefittingJobDesign()),
-    GetPage(name: AppRoutes.refittingdetails, page: () => RefittingDetailDesing()),
+    GetPage(
+      name: AppRoutes.refittingdetails,
+      page: () => RefittingDetailDesing(),
+    ),
 
     // QUALITY
-
     GetPage(name: AppRoutes.qualityjob, page: () => QualityJobDesign()),
     GetPage(name: AppRoutes.qualitydetails, page: () => QualityDetailDesing()),
 
     // DELIVERY
-
     GetPage(name: AppRoutes.deliveryjob, page: () => DeliveryJobDesign()),
-    GetPage(name: AppRoutes.deliverydetails, page: () => DeliveryDetailDesing()),
-
+    GetPage(
+      name: AppRoutes.deliverydetails,
+      page: () => DeliveryDetailDesing(),
+    ),
 
     // DELIVERY
-
-    GetPage(name: AppRoutes.reports, page: () => ReportDesign()),
+    GetPage(name: AppRoutes.jobreports, page: () => ReportDesign()),
     GetPage(name: AppRoutes.performance, page: () => PerformanceDesign()),
+    GetPage(name: AppRoutes.chassisreports, page: () => ChassisReportDesign()),
 
+    GetPage(name: AppRoutes.factoryassign, page: () => ToBeAssignedJobDesing()),
+    GetPage(name: AppRoutes.factorytotaljob, page: () => TotalAssignedJobDesign()),
+    GetPage(
+      name: AppRoutes.tobeassigned,
+      page: () => ToBeAssignedDetailDesign(),
+    ),
 
+    GetPage(name: AppRoutes.createjob, page: () => CreateJobDesign()),
+    GetPage(
+      name: AppRoutes.alterjob,
+      page: () => AlterJobDesign(),
+    ),
   ];
 }

@@ -31,6 +31,7 @@ class SessionManager {
   static const _keySAPUrl = 'sap_url';
   static const _keyDepartmentName = 'department_name';
   static const _keyimageurl = 'image_url';
+  static const _keyviewurl = 'view_url';
 
   static const _keyUrl = 'saved_url';
 
@@ -70,6 +71,7 @@ class SessionManager {
   String getSAPUrl() => _p.getString(_keySAPUrl) ?? '';
   String getDepartmentName() => _p.getString(_keyDepartmentName) ?? '';
   String getImageUrl() => _p.getString(_keyimageurl) ?? '';
+  String getViewUrl() => _p.getString(_keyviewurl) ?? '';
 
   Future<void> saveCredentials(
       String user,
@@ -106,6 +108,7 @@ class SessionManager {
     await _p.setString(_keySAPUrl, userData['SAPUrl']?.toString() ?? '');
     await _p.setString(_keyDepartmentName, userData['DepartmentName']?.toString() ?? '');
     await _p.setString(_keyimageurl, userData['ImageUrl']?.toString() ?? '');
+    await _p.setString(_keyviewurl, userData['ViewUrl']?.toString() ?? '');
   }
 
   Future<void> saveURL(String url) async {

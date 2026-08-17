@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'dart:ui';
 import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -25,7 +26,11 @@ class LoginController extends GetxController {
   final ApiService _apiService = ApiService.instance;
 
   final List<Map<String, String>> databases = [
-    {'name': 'VTX Test', 'url': 'http://amgsap-crm.dyndns.org:2326','databasename':'TEST_VTX_22072025'},
+    {
+      'name': 'VTX Test',
+      'url': 'http://amgsap-crm.dyndns.org:2326',
+      'databasename': 'TEST_VTX_22072025',
+    },
   ];
 
   var mobVersion = 0.0.obs;
@@ -437,7 +442,7 @@ class LoginController extends GetxController {
     isPasswordVisible.value = !isPasswordVisible.value;
   }
 
-  void selectDatabase(String name, String url,String databasename) {
+  void selectDatabase(String name, String url, String databasename) {
     selectedDatabase.value = name;
     ApiService.baseUrl = url;
     ApiService.dbname = databasename;
@@ -510,7 +515,11 @@ class LoginController extends GetxController {
                       padding: const EdgeInsets.only(bottom: 12),
                       child: InkWell(
                         onTap: () {
-                          selectDatabase(db['name']!, db['url']!,db['databasename']!);
+                          selectDatabase(
+                            db['name']!,
+                            db['url']!,
+                            db['databasename']!,
+                          );
                           Get.back(); // Close sheet
                         },
                         borderRadius: BorderRadius.circular(16),
@@ -632,14 +641,14 @@ class LoginController extends GetxController {
   }
 
   Future<void> checkVersionAndLogin() async {
-    print("checkVersionAndLogin   Calling ");
+    debugPrint("checkVersionAndLogin   Calling ");
     try {
       double latestVersion = await _apiService.checkVersion(
         formId: 1, // ✅ FIXED
         code: "",
       );
 
-      print("Latest: $latestVersion | Current: ${mobVersion.value}");
+      debugPrint("Latest: $latestVersion | Current: ${mobVersion.value}");
 
       if (latestVersion > mobVersion.value) {
         GlobalWidget.showError(
@@ -686,17 +695,17 @@ class LoginController extends GetxController {
     try {
       final userData = await _apiService.login(
         userId: usernameController.text.trim(),
-        password: passwordController.text.trim()
+        password: passwordController.text.trim(),
       );
 
-      print('User Data Received: $userData');
+      debugPrint('User Data Received: $userData');
 
       if (userData != null && userData.isNotEmpty) {
         await SessionManager.instance.saveLoginData(userData);
 
-        print('Login ID: ${SessionManager.instance.getULoginId()}');
-        print('User Name: ${SessionManager.instance.getUSaleEmp()}');
-        print('Dept: ${SessionManager.instance.getDepartmentName()}');
+        debugPrint('Login ID: ${SessionManager.instance.getULoginId()}');
+        debugPrint('User Name: ${SessionManager.instance.getUSaleEmp()}');
+        debugPrint('Dept: ${SessionManager.instance.getDepartmentName()}');
 
         if (userData['SAPUrl'] != null) {
           await SessionManager.instance.saveURL(userData['SAPUrl']);
@@ -740,13 +749,17 @@ class LoginController extends GetxController {
     final dept = _session.getUDsg();
     final deptid = _session.getUDept();
 
-
     String route;
 
     switch (dept) {
-      case 'M':
-      case 'RM':
+      case 'FM':
+        route = AppRoutes.dashboardFactory;
+        break;
+      case 'A':
         route = AppRoutes.dashboardAdmin;
+        break;
+      case 'EX':
+        route = AppRoutes.dashboardSupervisor;
         break;
       default:
         route = AppRoutes.dashboardSupervisor;

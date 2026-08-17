@@ -1,10 +1,30 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+
+String getJobTypeName(String code) {
+  switch (code.toUpperCase()) {
+    case 'N':
+      return 'New Job';
+    case 'C':
+      return 'Complimentary';
+    case 'F':
+      return 'FOC';
+    case 'W':
+      return 'Warranty';
+    default:
+      return code.isEmpty ? '—' : code;
+  }
+}
+
 class GlobalWidget {
   // --- Modern Color Palette ---
+
+
+
   static const Color _primaryTeal = Color(0xFF2AAEB3);
   static const Color _bgLight = Color(0xFFFCFDFF);
   static const Color _textPrimary = Color(0xFF101828);

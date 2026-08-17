@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:flutter/cupertino.dart';
 import 'package:http/http.dart' as http;
 import 'package:vtx_new/AppData/SessionManager.dart';
 
@@ -17,9 +18,9 @@ class ApiService {
 
   }) async {
 
-    print("VERSION CHECK : ${baseUrl}");
-    print("VERSION CHECK : ${dbname}");
-    print("VERSION CHECK : ${baseUrl}/executeSP");
+    debugPrint("VERSION CHECK : ${baseUrl}");
+    debugPrint("VERSION CHECK : ${dbname}");
+    debugPrint("VERSION CHECK : ${baseUrl}/executeSP");
     final uri = Uri.parse('${baseUrl}/executeSP');
 
     final response = await http.post(
@@ -35,7 +36,7 @@ class ApiService {
       }),
     );
 
-    print("Version Response: ${response.body}");
+    debugPrint("Version Response: ${response.body}");
 
     if (response.statusCode == 200) {
       final data = jsonDecode(response.body);
@@ -75,7 +76,7 @@ class ApiService {
 
     );
 
-    print("Response : ${response.body}");
+    debugPrint("Response : ${response.body}");
 
     if (response.statusCode == 200) {
       final data = jsonDecode(response.body);
@@ -108,11 +109,11 @@ class ApiService {
           '&Parameter=$encodedParam'
           '&DBName=${dbname}';
 
-      print("GET API URL: $url");
+      debugPrint("GET API URL: $url");
 
       final response = await http.get(Uri.parse(url));
 
-      print("GET Response: ${response.body}");
+      debugPrint("GET Response: ${response.body}");
 
       if (response.statusCode == 200) {
         final data = jsonDecode(response.body);

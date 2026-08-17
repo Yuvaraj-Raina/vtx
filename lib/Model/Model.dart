@@ -61,21 +61,16 @@ class BomItem {
   int? visOrder;
   String? object;
   int? logInst;
-
   String? itemCode;
   String? itemName;
-
   double? qty;
   double? consumedQty;
   double? extraQty;
   double? totalQty;
-
   String? whsCode;
   double? onHandQty;
-
   String? serialRequired;
   String? serialNumber;
-
   String? standartItem;
 
   BomItem({
@@ -107,16 +102,12 @@ class BomItem {
       visOrder: json['VisOrder'],
       object: json['Object'],
       logInst: json['LogInst'],
-
       itemCode: json['ItemCode'],
       itemName: json['ItemName'],
-
       qty: _toDouble(json['Qty']),
       consumedQty: consumed,
       extraQty: extra,
-
       totalQty: consumed + extra, // initial total
-
       whsCode: json['WhsCode'],
       onHandQty: _toDouble(json['OnHandQty']),
 
@@ -133,7 +124,6 @@ class BomItem {
     return double.tryParse(value.toString());
   }
 
-  /// dynamic getter if you want to always calculate total
   double get calculatedTotal => (consumedQty ?? 0) + (extraQty ?? 0);
 }
 
@@ -336,6 +326,120 @@ class Whs {
   }
 }
 
+class UserModel {
+  final String? code;
+  final String? name;
 
-// REPORTS
+  UserModel({
+    this.code,
+    this.name,
+  });
 
+  factory UserModel.fromJson(Map<String, dynamic> json) {
+    return UserModel(
+      code: json['code']?.toString(),
+      name: json['name']?.toString(),
+    );
+  }
+}
+
+class JobDetailsModel {
+  final String? code;
+  final String? name;
+  final String? bomCode;
+  final String? bomName;
+  final String? painting;
+  final String? leather;
+  final String? hydro;
+  final String? refit;
+  final String? department;
+  final String? dealerCode;
+  final String? dealerName;
+
+  JobDetailsModel({
+    this.code,
+    this.name,
+    this.bomCode,
+    this.bomName,
+    this.painting,
+    this.leather,
+    this.hydro,
+    this.refit,
+    this.department,
+    this.dealerCode,
+    this.dealerName,
+  });
+
+  factory JobDetailsModel.fromJson(Map<String, dynamic> json) {
+    return JobDetailsModel(
+      code: json['Code']?.toString(),
+      name: json['Name']?.toString(),
+      bomCode: json['BOM_Code']?.toString(),
+      bomName: json['BOM_Name']?.toString(),
+      painting: json['Painting']?.toString(),
+      leather: json['Leather']?.toString(),
+      hydro: json['Hydro']?.toString(),
+      refit: json['Refit']?.toString(),
+      department: json['Department']?.toString(),
+      dealerCode: json['Dealer_Code']?.toString(),
+      dealerName: json['Dealer_Name']?.toString(),
+    );
+  }
+}
+
+class BomAdmin {
+  int? lineId;
+  String? mainItemCode;
+  String? mainItemName;
+  String? itemCode;
+  String? itemName;
+  String? uom;
+  String? whsCode;
+  double? qty;
+  double? price;
+  String? whsName;
+  String? serialRequired;
+  String? stage;
+  String? onHand;
+
+  BomAdmin({
+    this.lineId,
+    this.mainItemCode,
+    this.mainItemName,
+    this.itemCode,
+    this.itemName,
+    this.uom,
+    this.whsCode,
+    this.qty,
+    this.price,
+    this.whsName,
+    this.serialRequired,
+    this.stage,
+    this.onHand,
+  });
+
+  factory BomAdmin.fromJson(Map<String, dynamic> json) {
+    return BomAdmin(
+      lineId: json['LineId'],
+      mainItemCode: json['MainItemCode'],
+      mainItemName: json['MainItemName'],
+      itemCode: json['ItemCode'],
+      itemName: json['ItemName'],
+      uom: json['UOM'],
+      whsCode: json['WhsCode'],
+      qty: _toDouble(json['Qty']),
+      price: _toDouble(json['Price']),
+      whsName: json['WhsName'],
+      serialRequired: json['SNReq'],
+      stage: json['Stage'],
+      onHand: json['OnHand'],
+    );
+  }
+
+
+  static double? _toDouble(dynamic value) {
+    if (value == null) return null;
+    if (value is num) return value.toDouble();
+    return double.tryParse(value.toString());
+  }
+}
